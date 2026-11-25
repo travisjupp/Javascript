@@ -3,11 +3,20 @@ import assert from 'node:assert/strict';
 import {jest} from '@jest/globals';
 import LinkedList from './LinkedList.js';
 import removeNthFromEnd from './removeNthFromEnd.js';
+import {style} from '../../../styles.js';
 // suppress jests tracing console logs
 import console from 'console';
 const jestConsole = console;
-beforeEach(() => { global.console = console; });
-afterEach(() => { global.console = jestConsole; });
+beforeEach(() => { 
+  global.console = console;
+  console.log(style.testStylesBefore(expect));
+});
+
+afterEach(() => { 
+  global.console = jestConsole; 
+  console.log(style.testStylesAfter());
+});
+
 
 // list generator
 const createList = (arr = [1, 2, 3, 4]) => {

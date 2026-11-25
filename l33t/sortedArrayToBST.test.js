@@ -16,12 +16,14 @@ import BSTToArray from '../BSTToArray.js';
 
 beforeEach(() => {
   global.console = console;
-  console.log(style.color(255,0,255),'▷',style.reset,style.color(39),expect.getState().currentTestName,style.reset,'\n'); });
+  console.log(style.testStylesBefore(expect));
+});
 
 afterEach(() => {
   global.console = jestConsole;
-  console.log(style.color(99), style.hr.double, style.reset);
+  console.log(style.testStylesAfter());
 });
+
 describe('sortedArrayToBST', () => {
   it('should convert array to height-balanced BST', () => {
     const arr = [-10, -3, 0, 5, 9];

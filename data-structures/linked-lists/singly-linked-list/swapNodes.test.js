@@ -4,10 +4,18 @@ import swapNodes from './swapNodes.js';
 import LinkedList from './LinkedList.js';
 import {jest} from '@jest/globals';
 // suppress jests tracing console logs
+import {style} from '../../../styles.js';
 import console from 'console';
 const jestConsole = console;
-beforeEach(() => { global.console = console; });
-afterEach(() => { global.console = jestConsole; });
+beforeEach(() => { 
+  global.console = console;
+  console.log(style.testStylesBefore(expect));
+});
+
+afterEach(() => { 
+  global.console = jestConsole;
+  console.log(style.testStylesAfter());
+});
 
 // list generator
 const createList = (arr = ['A', 'B', 'C', 'D']) => {

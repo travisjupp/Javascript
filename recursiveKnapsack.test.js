@@ -14,12 +14,13 @@ const jestConsole = console;
 import knapsack from './recursiveKnapsack.js';
 
 beforeEach(() => {
-    global.console = console;
-    console.log(style.color(255,0,255),'▷',style.reset,style.color(39),expect.getState().currentTestName,style.reset,'\n'); });
+  global.console = console;
+  console.log(style.testStylesBefore(expect));
+});
 
 afterEach(() => {
-    global.console = jestConsole;
-    console.log(style.color(99), style.hr.double, style.reset);
+  global.console = jestConsole;
+  console.log(style.testStylesAfter());
 });
 
 describe('recursiveKnapsack', () => {

@@ -2,12 +2,20 @@ import assert from 'node:assert';
 // import {describe, it} from 'node:test';
 import HashMap from './HashMap.js';
 import {jest} from '@jest/globals';
+import {style} from '../../styles.js';
 import LinkedList from '../linked-lists/singly-linked-list/LinkedList.js';
 // suppress jests tracing console logs
 import console from 'console';
 const jestConsole = console;
-beforeEach(() => { global.console = console; });
-afterEach(() => { global.console = jestConsole; });
+beforeEach(() => { 
+  global.console = console; 
+  console.log(style.testStylesBefore(expect));
+
+});
+afterEach(() => { 
+  global.console = jestConsole; 
+  console.log(style.testStylesAfter());
+});
 
 // test HashMap result
 describe.only('HashMap', () => {
