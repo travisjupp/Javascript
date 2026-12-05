@@ -26,7 +26,7 @@ const partition = (array, leftIndex, rightIndex) => {
       // console.log(`.. ${array[rightIndex+1]} > ${pivot} : Decremented rightIndex => ${rightIndex}`);
     }
     if (leftIndex <= rightIndex) {
-      const string = `${leftIndex} <= ${rightIndex}`;
+      // const string = `${leftIndex} <= ${rightIndex}`;
       [array[leftIndex], array[rightIndex]] = [array[rightIndex], array[leftIndex]];
       // console.log(`.. ${string} : Swapped leftIndex ${leftIndex} with rightIndex ${rightIndex}`, array);
       leftIndex++;
