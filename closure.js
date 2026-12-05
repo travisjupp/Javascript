@@ -70,11 +70,11 @@ const partial = (fn, firstArg) => {
 }
 
 const listAnd = partial(list, "and");
-
 console.log(listAnd("red", "green", "blue"));
 // => red, green, and blue
-const listOr = partial(list, "or");
 
+const listOr = partial(list, "or");
 console.log(listOr("red", "green", "blue"));
 // => red, green, or blue
 
+// See: https://www.freecodecamp.org/news/how-closures-work-in-javascript-a-handbook-for-developers/
